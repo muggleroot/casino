@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Casino</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Simple Casino</h1>
+    <div id="balance-area">
+      Balance: $<span id="balance">0</span>
+      <input id="change-amt" type="number" min="1" placeholder="amount" />
+      <button id="add-btn">Add</button>
+      <button id="reset-btn">Reset</button>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab-btn" data-target="blackjack">Blackjack</button>
+    <button class="tab-btn" data-target="holdem">Texas Hold'em</button>
+    <button class="tab-btn" data-target="slots">Slots</button>
+  </nav>
+
+  <main>
+    <section id="blackjack" class="tab">
+      <h2>Blackjack</h2>
+      <div class="game-row">
+        <div>
+          <p>Your hand: <span id="bj-player-hand"></span></p>
+          <p>Player points: <span id="bj-player-points">0</span></p>
+        </div>
+        <div>
+          <p>Dealer hand: <span id="bj-dealer-hand"></span></p>
+          <p>Dealer points: <span id="bj-dealer-points">?</span></p>
+        </div>
+      </div>
+      <div class="controls">
+        Bet: $<input id="bj-bet" type="number" min="1" value="10" />
+        <button id="bj-deal">Deal</button>
+        <button id="bj-hit" disabled>Hit</button>
+        <button id="bj-stand" disabled>Stand</button>
+        <div id="bj-message" class="message"></div>
+      </div>
+    </section>
+
+    <section id="holdem" class="tab hidden">
+      <h2>Texas Hold'em (Simplified Heads-up)</h2>
+      <p>Two-card hands vs dealer. Uses simplified hand ranking (pair > high card).</p>
+      <div class="game-row">
+        <div>
+          <p>Your hand: <span id="ht-player-hand"></span></p>
+        </div>
+        <div>
+          <p>Dealer hand: <span id="ht-dealer-hand"></span></p>
+        </div>
+        <div>
+          <p>Community: <span id="ht-community"></span></p>
+        </div>
+      </div>
+      <div class="controls">
+        Bet: $<input id="ht-bet" type="number" min="1" value="10" />
+        <button id="ht-deal">Deal</button>
+        <button id="ht-flop" disabled>Flop</button>
+        <button id="ht-turn" disabled>Turn</button>
+        <button id="ht-river" disabled>River</button>
+        <button id="ht-showdown" disabled>Showdown</button>
+        <div id="ht-message" class="message"></div>
+      </div>
+    </section>
+
+    <section id="slots" class="tab hidden">
+      <h2>Slots</h2>
+      <div class="slots-reels">
+        <div class="reel" id="reel1">-</div>
+        <div class="reel" id="reel2">-</div>
+        <div class="reel" id="reel3">-</div>
+      </div>
+      <div class="controls">
+        Bet: $<input id="slots-bet" type="number" min="1" value="5" />
+        <button id="slots-spin">Spin</button>
+        <div id="slots-message" class="message"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
